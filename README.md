@@ -34,6 +34,7 @@ xattr -d com.apple.quarantine e2eassure-macos-arm64     # only if macOS blocks i
 ./e2eassure-macos-arm64 install-browsers chromium       # once
 ```
 
+
 **Linux**
 ```bash
 chmod +x e2eassure-linux-x64
