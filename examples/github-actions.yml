@@ -1,0 +1,42 @@
+# Example workflow: runs examples/scripts/demo-shop.json against the demo shop in examples/demo-shop.
+# Copy to .github/workflows/e2e-example.yml in a repository that contains the examples folder.
+# Needs a repository secret DEMO_PASSWORD (the demo site's password is: secret123).
+name: e2e-example
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install E2E Assure and its browser
+        run: |
+          curl -fL -o e2eassure https://github.com/jiraxtech/e2eassure/releases/latest/download/e2eassure-linux-x64
+          chmod +x e2eassure
+          ./e2eassure install-browsers --with-deps chromium
+
+      - name: Check the script
+        run: ./e2eassure validate examples/scripts/demo-shop.json
+
+      # Your own app goes here: build and start it, then wait for it. This example serves the demo site.
+      - name: Start the demo site and wait for it
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 --directory examples/demo-shop > /dev/null 2>&1 &
+          for i in $(seq 1 30); do curl -fs -o /dev/null http://127.0.0.1:8000/login.html && break; sleep 1; done
+
+      - name: Run the tests
+        run: ./e2eassure run examples/scripts/demo-shop.json --env examples/environments/ci.json --junit results/junit.xml
+        env:
+          DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
+
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-report
+          path: results/
+          retention-days: 14

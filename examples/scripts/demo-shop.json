@@ -1,0 +1,500 @@
+{
+  "schema_version": "1.0",
+  "name": "Demo Shop",
+  "description": "Reference script: four tests against the demo shop in examples/demo-shop (login, wrong password, a to-do list, and remembering a value).",
+  "base_url": "http://127.0.0.1:8000",
+  "default_environment": "local",
+  "variables": {},
+  "browser": {
+    "type": "chromium",
+    "headless": true,
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "slow_mo_ms": 0
+  },
+  "default_timeout_ms": 5000,
+  "test_cases": [
+    {
+      "id": "tc_login_ok",
+      "name": "Login with valid credentials",
+      "description": "",
+      "tags": [
+        "smoke",
+        "login"
+      ],
+      "enabled": true,
+      "on_failure": "stop",
+      "variables": {},
+      "actions": [
+        {
+          "id": "a1",
+          "name": "Open login page",
+          "type": "navigate",
+          "value": "/login.html",
+          "options": {},
+          "enabled": true,
+          "verifiers": [
+            {
+              "id": "v1",
+              "name": "On login page",
+              "type": "url_contains",
+              "expected": "/login.html",
+              "enabled": true
+            },
+            {
+              "id": "v2",
+              "name": "Title is Login",
+              "type": "title_contains",
+              "expected": "Login",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "name": "Enter username",
+          "type": "fill",
+          "target": {
+            "strategy": "label",
+            "value": "Username",
+            "exact": false,
+            "alternates": [
+              {
+                "strategy": "css",
+                "value": "#username",
+                "exact": false,
+                "alternates": []
+              }
+            ]
+          },
+          "value": "${user}",
+          "options": {},
+          "enabled": true,
+          "verifiers": []
+        },
+        {
+          "id": "a3",
+          "name": "Enter password",
+          "type": "fill",
+          "target": {
+            "strategy": "css",
+            "value": "#password",
+            "exact": false,
+            "alternates": []
+          },
+          "value": "${password}",
+          "options": {},
+          "enabled": true,
+          "verifiers": []
+        },
+        {
+          "id": "a4",
+          "name": "Click Sign in",
+          "type": "click",
+          "target": {
+            "strategy": "role",
+            "value": "button",
+            "name": "Sign in",
+            "exact": true,
+            "alternates": []
+          },
+          "options": {},
+          "enabled": true,
+          "verifiers": [
+            {
+              "id": "v3",
+              "name": "Greeting shown",
+              "type": "text_equals",
+              "target": {
+                "strategy": "id",
+                "value": "greeting",
+                "exact": false,
+                "alternates": []
+              },
+              "expected": "Welcome, ${user}!",
+              "enabled": true
+            },
+            {
+              "id": "v4",
+              "name": "Landed on welcome",
+              "type": "url_contains",
+              "expected": "/welcome.html",
+              "enabled": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_login_bad",
+      "name": "Login with wrong password shows error",
+      "description": "",
+      "tags": [
+        "login"
+      ],
+      "enabled": true,
+      "on_failure": "stop",
+      "variables": {},
+      "actions": [
+        {
+          "id": "a1",
+          "name": "Open login page",
+          "type": "navigate",
+          "value": "/login.html",
+          "options": {},
+          "enabled": true,
+          "verifiers": []
+        },
+        {
+          "id": "a2",
+          "name": "Enter username",
+          "type": "fill",
+          "target": {
+            "strategy": "css",
+            "value": "#username",
+            "exact": false,
+            "alternates": []
+          },
+          "value": "demo",
+          "options": {},
+          "enabled": true,
+          "verifiers": []
+        },
+        {
+          "id": "a3",
+          "name": "Enter wrong password",
+          "type": "fill",
+          "target": {
+            "strategy": "css",
+            "value": "#password",
+            "exact": false,
+            "alternates": []
+          },
+          "value": "wrong",
+          "options": {},
+          "enabled": true,
+          "verifiers": []
+        },
+        {
+          "id": "a4",
+          "name": "Submit with Enter",
+          "type": "press",
+          "target": {
+            "strategy": "css",
+            "value": "#password",
+            "exact": false,
+            "alternates": []
+          },
+          "value": "Enter",
+          "options": {},
+          "enabled": true,
+          "verifiers": [
+            {
+              "id": "v1",
+              "name": "Error message",
+              "type": "text_equals",
+              "target": {
+                "strategy": "css",
+                "value": "#msg",
+                "exact": false,
+                "alternates": []
+              },
+              "expected": "Invalid credentials",
+              "enabled": true
+            },
+            {
+              "id": "v2",
+              "name": "Still on login",
+              "type": "url_contains",
+              "expected": "/login.html",
+              "enabled": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_todo",
+      "name": "Add todo items",
+      "description": "",
+      "tags": [
+        "smoke"
+      ],
+      "enabled": true,
+      "on_failure": "stop",
+      "variables": {},
+      "actions": [
+        {
+          "id": "a1",
+          "name": "Open todo",
+          "type": "navigate",
+          "value": "/todo.html",
+          "options": {},
+          "enabled": true,
+          "verifiers": []
+        },
+        {
+          "id": "a2",
+          "name": "Type first item",
+          "type": "fill",
+          "target": {
+            "strategy": "placeholder",
+            "value": "What needs doing?",
+            "exact": false,
+            "alternates": []
+          },
+          "value": "Buy milk",
+          "options": {},
+          "enabled": true,
+          "verifiers": []
+        },
+        {
+          "id": "a3",
+          "name": "Add",
+          "type": "click",
+          "target": {
+            "strategy": "id",
+            "value": "add",
+            "exact": false,
+            "alternates": []
+          },
+          "options": {},
+          "enabled": true,
+          "verifiers": [
+            {
+              "id": "v1",
+              "name": "Count is 1",
+              "type": "text_equals",
+              "target": {
+                "strategy": "id",
+                "value": "count",
+                "exact": false,
+                "alternates": []
+              },
+              "expected": "1",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "name": "Type second item",
+          "type": "fill",
+          "target": {
+            "strategy": "id",
+            "value": "new-item",
+            "exact": false,
+            "alternates": []
+          },
+          "value": "Walk dog",
+          "options": {},
+          "enabled": true,
+          "verifiers": []
+        },
+        {
+          "id": "a5",
+          "name": "Add with Enter",
+          "type": "press",
+          "target": {
+            "strategy": "id",
+            "value": "new-item",
+            "exact": false,
+            "alternates": []
+          },
+          "value": "Enter",
+          "options": {},
+          "enabled": true,
+          "verifiers": [
+            {
+              "id": "v2",
+              "name": "Two items",
+              "type": "element_count",
+              "target": {
+                "strategy": "css",
+                "value": "#list li",
+                "exact": false,
+                "alternates": []
+              },
+              "expected": 2,
+              "enabled": true
+            },
+            {
+              "id": "v3",
+              "name": "Walk dog listed",
+              "type": "text_contains",
+              "target": {
+                "strategy": "css",
+                "value": "#list li:nth-child(2)",
+                "exact": false,
+                "alternates": []
+              },
+              "expected": "Walk dog",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "a6",
+          "name": "Tick first item",
+          "type": "check",
+          "target": {
+            "strategy": "css",
+            "value": "#list li:nth-child(1) .done",
+            "exact": false,
+            "alternates": []
+          },
+          "options": {},
+          "enabled": true,
+          "verifiers": [
+            {
+              "id": "v4",
+              "name": "Is checked",
+              "type": "element_checked",
+              "target": {
+                "strategy": "css",
+                "value": "#list li:nth-child(1) .done",
+                "exact": false,
+                "alternates": []
+              },
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "a7",
+          "name": "Pick filter",
+          "type": "select_option",
+          "target": {
+            "strategy": "id",
+            "value": "filter",
+            "exact": false,
+            "alternates": []
+          },
+          "value": "Done",
+          "options": {},
+          "enabled": true,
+          "verifiers": [
+            {
+              "id": "v5",
+              "name": "Filter value",
+              "type": "value_equals",
+              "target": {
+                "strategy": "id",
+                "value": "filter",
+                "exact": false,
+                "alternates": []
+              },
+              "expected": "done",
+              "enabled": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc_remember_name",
+      "name": "Clicked product name is shown as the page title",
+      "description": "Remembers the link text before clicking, then checks the product page shows the same name (heading + tab title) and the link's own href.",
+      "tags": [
+        "capture"
+      ],
+      "enabled": true,
+      "on_failure": "stop",
+      "variables": {},
+      "actions": [
+        {
+          "id": "r1",
+          "name": "Open products",
+          "type": "navigate",
+          "value": "/products.html",
+          "options": {},
+          "enabled": true,
+          "verifiers": [
+            {
+              "id": "r1v1",
+              "name": "Three products listed",
+              "type": "element_count",
+              "target": {
+                "strategy": "css",
+                "value": "#products li"
+              },
+              "expected": 3,
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "name": "Remember the product name",
+          "type": "capture",
+          "value": "product_name",
+          "target": {
+            "strategy": "css",
+            "value": "#products li:nth-child(2) a"
+          },
+          "options": {
+            "source": "text"
+          },
+          "enabled": true,
+          "verifiers": []
+        },
+        {
+          "id": "r3",
+          "name": "Remember the link address",
+          "type": "capture",
+          "value": "product_href",
+          "target": {
+            "strategy": "css",
+            "value": "#products li:nth-child(2) a"
+          },
+          "options": {
+            "source": "attribute",
+            "attribute": "href"
+          },
+          "enabled": true,
+          "verifiers": []
+        },
+        {
+          "id": "r4",
+          "name": "Click the product",
+          "type": "click",
+          "target": {
+            "strategy": "css",
+            "value": "#products li:nth-child(2) a"
+          },
+          "options": {},
+          "enabled": true,
+          "verifiers": [
+            {
+              "id": "r4v1",
+              "name": "Heading shows the clicked name",
+              "type": "text_equals",
+              "target": {
+                "strategy": "css",
+                "value": "#product-title"
+              },
+              "expected": "${product_name}",
+              "enabled": true
+            },
+            {
+              "id": "r4v2",
+              "name": "Tab title contains the clicked name",
+              "type": "title_contains",
+              "expected": "${product_name}",
+              "enabled": true
+            },
+            {
+              "id": "r4v3",
+              "name": "URL is the link's address",
+              "type": "url_contains",
+              "expected": "${product_href}",
+              "enabled": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

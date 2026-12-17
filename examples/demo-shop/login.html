@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Demo Shop - Login</title><style>body{font-family:sans-serif;max-width:560px;margin:40px auto}label{display:block;margin:10px 0 2px}input,select,button{padding:6px;font-size:15px}#msg{margin-top:12px;font-weight:bold}.err{color:#c00}.ok{color:#080}li{margin:4px 0}</style></head><body>
+<h1>Login</h1>
+<form id="f">
+<label for="username">Username</label><input id="username" name="username" placeholder="your user name">
+<label for="password">Password</label><input id="password" name="password" type="password">
+<label><input type="checkbox" id="remember"> Remember me</label>
+<p><button type="submit">Sign in</button></p>
+</form>
+<div id="msg" role="alert"></div>
+<script>
+document.getElementById('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const u = username.value, p = password.value, m = document.getElementById('msg');
+  m.textContent = 'Checking…';
+  setTimeout(() => {            // simulate slow backend
+    if (u === 'demo' && p === 'secret123') { sessionStorage.user = u; location.href = 'welcome.html'; }
+    else { m.textContent = 'Invalid credentials'; m.className = 'err'; }
+  }, 400);
+});
+</script></body></html>

@@ -1,0 +1,17 @@
+{
+  "name": "local",
+  "description": "Demo shop served on this computer (examples/demo-shop, port 8000)",
+  "base_url": "http://127.0.0.1:8000",
+  "variables": {
+    "user": {
+      "value": "demo",
+      "secret": false,
+      "enabled": true
+    },
+    "password": {
+      "value": "secret123",
+      "secret": false,
+      "enabled": true
+    }
+  }
+}

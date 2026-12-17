@@ -1,0 +1,17 @@
+{
+  "name": "ci",
+  "description": "Same site in a build pipeline. The password is not stored in the file: it is read from the DEMO_PASSWORD environment variable / CI secret.",
+  "base_url": "http://127.0.0.1:8000",
+  "variables": {
+    "user": {
+      "value": "demo",
+      "secret": false,
+      "enabled": true
+    },
+    "password": {
+      "value": "${env:DEMO_PASSWORD}",
+      "secret": true,
+      "enabled": true
+    }
+  }
+}

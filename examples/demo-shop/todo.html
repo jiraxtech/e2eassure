@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Demo Shop - Todo</title><style>body{font-family:sans-serif;max-width:560px;margin:40px auto}label{display:block;margin:10px 0 2px}input,select,button{padding:6px;font-size:15px}#msg{margin-top:12px;font-weight:bold}.err{color:#c00}.ok{color:#080}li{margin:4px 0}</style></head><body>
+<h1>Todo list</h1>
+<input id="new-item" placeholder="What needs doing?"> <button id="add">Add</button>
+<select id="filter"><option value="all">All</option><option value="done">Done</option></select>
+<p>Items: <span id="count">0</span></p>
+<ul id="list"></ul>
+<script>
+let n = 0;
+function add() {
+  const v = document.getElementById('new-item').value.trim(); if (!v) return;
+  const li = document.createElement('li'); li.innerHTML = '<label><input type="checkbox" class="done"> <span class="txt"></span></label>';
+  li.querySelector('.txt').textContent = v; list.appendChild(li); count.textContent = ++n; document.getElementById('new-item').value = '';
+}
+document.getElementById('add').onclick = add;
+document.getElementById('new-item').addEventListener('keydown', e => { if (e.key === 'Enter') add(); });
+</script></body></html>

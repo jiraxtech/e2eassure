@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Product</title><style>body{font-family:sans-serif;max-width:560px;margin:40px auto}</style></head><body>
+<h1 id="product-title">Loading…</h1>
+<p><a href="products.html">Back to products</a></p>
+<script>
+// the product name arrives in the query string and becomes the page heading and the tab title
+const name = new URLSearchParams(location.search).get('name') || 'Unknown product';
+setTimeout(() => { document.getElementById('product-title').textContent = name; document.title = name + ' - Demo Shop'; }, 150);
+</script></body></html>

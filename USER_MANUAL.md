@@ -182,6 +182,8 @@ The recorder saves ordinary files: the script (`login.json`) and environments (`
 
 ## 3. Your first run
 
+> **Want something that runs right away?** The [examples](examples/README.md) folder has a demo site, a script with four tests and two environments, with step-by-step instructions. The rest of this section builds a small script of your own.
+
 You need two small files: a **script** (what to do and check) and an **environment** (which site to test, and any values such as a user name). Section 5 and section 6 explain them in detail. Here is a complete pair you can adapt.
 
 **`login.json`**

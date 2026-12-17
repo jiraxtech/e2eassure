@@ -4,7 +4,7 @@
 
 It is one program, `e2eassure`: `e2eassure record` opens a visual screen for recording tests and adding checks, and `e2eassure run` replays them, for example in your build pipeline.
 
-This repository publishes the **downloadable program** only. Releases are on the [Releases page](../../releases). Full instructions are in the **[User Manual](USER_MANUAL.md)**.
+This repository publishes the **downloadable program**, its documentation and examples. Releases are on the [Releases page](../../releases). Full instructions are in the **[User Manual](USER_MANUAL.md)**. A ready-to-run example (a demo site, a script with four tests, environments and a GitHub Actions workflow) is in **[examples](examples/README.md)**.
 
 ## Download
 
