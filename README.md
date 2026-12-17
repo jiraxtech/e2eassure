@@ -2,7 +2,7 @@
 
 **An automatic tester for websites.** Record how a person uses your web app once. E2E Assure then repeats those steps in a real browser whenever you like, checks that the results are right, and shows you a report with screenshots when something breaks. Run it on your machine or in your build pipeline, for example GitHub Actions, to catch broken logins, pages and forms before your users do.
 
-This repository publishes the **downloadable programs** only. Releases are on the [Releases page](../../releases).
+This repository publishes the **downloadable programs** only. Releases are on the [Releases page](../../releases). Full instructions are in the **[User Manual](USER_MANUAL.md)**.
 
 ## Download
 
