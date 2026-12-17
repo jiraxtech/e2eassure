@@ -159,6 +159,31 @@ e2eassure run login.json --env staging.json --headed
 
 `--headed` shows the browser so you can watch. Leave it out for a normal run. When it finishes, open `results/<run-id>/report.html`.
 
+When the run ends, the terminal prints a summary like this:
+
+```text
+  = PASSED in 879 ms
+
+========================================================================
+RESULT: PASSED   app=My Shop   env=staging   browser=chromium   2.2s
+------------------------------------------------------------------------
+  PASS         Login works  (879 ms)
+------------------------------------------------------------------------
+  tests:     1 passed, 0 failed, 0 skipped
+  actions:   4 passed, 0 failed, 0 skipped
+  verifiers: 3 passed, 0 failed, 0 skipped
+  report:    results/<run-id>/report.html
+========================================================================
+```
+
+Open `report.html` in any browser. A passing run looks like this (click a test case to expand its steps):
+
+![Report of a passing run: summary cards, then the test case with every step and check marked PASSED](docs/images/report-passed.png)
+
+- The **cards** at the top give the overall result, how many test cases, actions and checks passed, and how many failed, were skipped or were flaky.
+- The **filter buttons** show only failed, passed or skipped test cases.
+- Each **step** shows what was done, how the element was found, and how long it took. Each **check** (indented under its step) shows what was expected and what the page actually had.
+
 ---
 
 ## 3. Running tests
@@ -215,7 +240,17 @@ Each run writes a folder `results/<run-id>/`:
 
 CI systems stop on a non-zero exit code, so a failing check fails the build.
 
-### 3.4 How waiting works
+### 3.4 Reading a failure
+
+A failed test case opens by itself. At the top it says **why it failed** in one sentence, with the page address and title at that moment, then shows a small screenshot of the page (click it for full size) and the full list of steps.
+
+![Report of a failed run: a red box explains the failed check, a screenshot of the page, and the failing check marked FAILED in the steps table](docs/images/report-failed.png)
+
+In this example the script expected the greeting to contain `Welcome back, demo` but the page said `Welcome, demo!`. The screenshot and the red line under the failed check show both the expected and the actual text, so it is clear whether the script or the application needs to change. Steps after a failure are marked **skipped** (when `on_failure` is `stop`), and passed steps above it stay green.
+
+If the page has console errors, uncaught errors or failed network requests during a failed test, they are listed under **Diagnostics** below the steps.
+
+### 3.5 How waiting works
 
 Checks and element lookups keep retrying until they pass or until the timeout (`default_timeout_ms` in the script, or `timeout_ms` on a single step). You do not need to add fixed delays for pages that load slowly.
 
